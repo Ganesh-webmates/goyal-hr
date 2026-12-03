@@ -3,8 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { A11y, Autoplay, Keyboard, Navigation, Pagination } from "swiper/modules";
+import { EffectCoverflow, A11y, Autoplay, Keyboard, Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css";
+import "swiper/css/effect-coverflow";
 import Image from "next/image";
 import logo from '@/public/images/logo.png';
 import dropdownArrow from '@/public/images/icon/dropdown-arrow.png';
@@ -13,10 +15,30 @@ import businesses01 from '@/public/images/businesses01.jpg';
 import businesses02 from '@/public/images/businesses01.jpg';
 
 const services = [
-  { tag: "RECRUITMENT", title: "IT Recruitment", image: "photo-1519389950473-47ba0277781c", text: "Developers, testers, cloud, data and support engineers, technically screened before they reach you." },
-  { tag: "RECRUITMENT", title: "Non-IT Recruitment", image: "photo-1521737711867-e3b97375f902", text: "Sales, finance, operations, admin and customer-service roles, filled with people ready from day one." },
-  { tag: "STAFFING", title: "IT Contract Staffing", image: "photo-1522071820081-009f0129c71c", text: "Contract and project-based IT talent, onsite or offsite. We handle payroll and paperwork." },
-  { tag: "FLEXIBLE", title: "Pay-as-you-go HR", image: "photo-1551836022-d5d88e9218df", text: "Dedicated HR staff for ongoing hiring, billed monthly after the work is done. Scale any month." },
+  {
+    tag: "RECRUITMENT",
+    title: "IT Recruitment",
+    image: businesses02,
+    text: "Developers, testers, cloud, data and support engineers, technically screened before they reach you."
+  },
+  {
+    tag: "RECRUITMENT",
+    title: "Non-IT Recruitment",
+    image: businesses01,
+    text: "Sales, finance, operations, admin and customer-service roles, filled with people ready from day one."
+  },
+  {
+    tag: "STAFFING",
+    title: "IT Contract Staffing",
+    image: businesses02,
+    text: "Contract and project-based IT talent, onsite or offsite. We handle payroll and paperwork."
+  },
+  {
+    tag: "FLEXIBLE",
+    title: "Pay-as-you-go HR",
+    image: businesses01,
+    text: "Dedicated HR staff for ongoing hiring, billed monthly after the work is done. Scale any month."
+  },
 ];
 
 const steps = [
@@ -70,11 +92,35 @@ const heroPhotos = [
   },
 ];
 
+
+
 const articles = [
-  ["photo-1454165804606-c3d57bc86b40", "5 signs it’s time to outsource your hiring", "Roles staying open for weeks? Here’s how to tell when an outside recruiter will save you time and money."],
-  ["photo-1521737711867-e3b97375f902", "Contract staff or full-time hire: which fits your project?", "A plain look at cost, speed and flexibility to help you pick the right model for your next IT project."],
-  ["photo-1551836022-d5d88e9218df", "How a monthly HR plan keeps hiring costs in control", "Why growing companies are moving from per-hire fees to a fixed monthly model, and what to look for."],
+  {
+    id: 1,
+    image: "/images/swiper-img01.jpg",
+    title: "5 signs it’s time to outsource your hiring",
+    copy: "Roles staying open for weeks? Here’s how to tell when an outside recruiter will save you time and money."
+  },
+  {
+    id: 2,
+    image: "/images/swiper-img02.jpg",
+    title: "Contract staff or full-time hire: which fits your project?",
+    copy: "A plain look at cost, speed and flexibility to help you pick the right model for your next IT project."
+  },
+  {
+    id: 3,
+    image: "/images/swiper-img03.jpg",
+    title: "How a monthly HR plan keeps hiring costs in control",
+    copy: "Why growing companies are moving from per-hire fees to a fixed monthly model, and what to look for."
+  },
+  {
+    id: 4,
+    image: "/images/swiper-img03.jpg",
+    title: "How a monthly HR plan keeps hiring costs in control",
+    copy: "Why growing companies are moving from per-hire fees to a fixed monthly model, and what to look for."
+  }
 ];
+
 
 function Badge({ children }: { children: React.ReactNode }) { return <span className="badge"><b>✦</b> {children}</span>; }
 function Star() { return <span className="star">✦</span>; }
@@ -164,20 +210,20 @@ function SiteHeader({ activeSection, scrolled }: { activeSection: string; scroll
 
 function TestimonialCarousel() {
   const reducedMotion = usePrefersReducedMotion();
-  const previousButton = useRef<HTMLButtonElement>(null);
-  const nextButton = useRef<HTMLButtonElement>(null);
-  const pagination = useRef<HTMLDivElement>(null);
+  // const previousButton = useRef<HTMLButtonElement>(null);
+  // const nextButton = useRef<HTMLButtonElement>(null);
+  // const pagination = useRef<HTMLDivElement>(null);
 
-  return <div className="testimonial-carousel">
+  return <div className="testimonial-carousel reveal">
     <div className="testimonial-controls" aria-label="Testimonial carousel controls">
-      <button ref={previousButton} className="testimonial-arrow" type="button" aria-label="Previous testimonials">←</button>
-      <div ref={pagination} className="testimonial-pagination" />
-      <button ref={nextButton} className="testimonial-arrow" type="button" aria-label="Next testimonials">→</button>
+      {/* <button ref={previousButton} className="testimonial-arrow" type="button" aria-label="Previous testimonials">←</button> */}
+      {/* <div ref={pagination} className="testimonial-pagination" /> */}
+      {/* <button ref={nextButton} className="testimonial-arrow" type="button" aria-label="Next testimonials">→</button> */}
     </div>
     
 <Swiper
   className="testimonial-swiper"
-  modules={[A11y, Autoplay, Keyboard, Navigation, Pagination]}
+  modules={[Autoplay, Keyboard, Navigation, Pagination]}
   slidesPerView={1}
   slidesPerGroup={1}
   spaceBetween={16}
@@ -188,7 +234,7 @@ function TestimonialCarousel() {
     reducedMotion
       ? false
       : {
-          delay: 5200,
+          delay: 3500,
           disableOnInteraction: false,
           pauseOnMouseEnter: true,
         }
@@ -197,40 +243,44 @@ function TestimonialCarousel() {
     enabled: true,
     onlyInViewport: true,
   }}
-  navigation={{
-    prevEl: previousButton.current,
-    nextEl: nextButton.current,
-  }}
-  pagination={{
-    el: pagination.current,
-    clickable: true,
-  }}
-  onBeforeInit={(swiper) => {
-    const nav = swiper.params.navigation;
+  // navigation={{
+  //   prevEl: previousButton.current,
+  //   nextEl: nextButton.current,
+  // }}
+  // pagination={{
+  //   el: pagination.current,
+  //   clickable: true,
+  // }}
+  // onBeforeInit={(swiper) => {
+  //   const nav = swiper.params.navigation;
 
-    if (typeof nav === "object" && nav) {
-      nav.prevEl = previousButton.current;
-      nav.nextEl = nextButton.current;
-    }
+  //   if (typeof nav === "object" && nav) {
+  //     nav.prevEl = previousButton.current;
+  //     nav.nextEl = nextButton.current;
+  //   }
 
-    const dots = swiper.params.pagination;
+  //   const dots = swiper.params.pagination;
 
-    if (typeof dots === "object" && dots) {
-      dots.el = pagination.current;
-    }
-  }}
-  a11y={{
-    prevSlideMessage: "Previous testimonials",
-    nextSlideMessage: "Next testimonials",
-    paginationBulletMessage: "Go to testimonial {{index}}",
-  }}
+  //   if (typeof dots === "object" && dots) {
+  //     dots.el = pagination.current;
+  //   }
+  // }}
+  // a11y={{
+  //   prevSlideMessage: "Previous testimonials",
+  //   nextSlideMessage: "Next testimonials",
+  //   paginationBulletMessage: "Go to testimonial {{index}}",
+  // }}
   breakpoints={{
     640: {
       slidesPerView: 2,
       slidesPerGroup: 1,
     },
-    1040: {
-      slidesPerView: 3,
+    1280: {
+      slidesPerView: 2,
+      slidesPerGroup: 1,
+    },
+    1366: {
+      slidesPerView: 4,
       slidesPerGroup: 1,
     },
   }}
@@ -268,18 +318,27 @@ function HeroCarousel() {
     <div className="hero-gallery">
       <Swiper
         className="hero-image-slider"
-        modules={[A11y, Autoplay]}
-        slidesPerView={3}
+        modules={[EffectCoverflow, A11y, Autoplay]}
+        effect="coverflow"
+        grabCursor={true}
+        centeredSlides={true}
+        slidesPerView={2.5}
         slidesPerGroup={1}
-        centeredSlides
-        spaceBetween={-22}
+        spaceBetween={-50}
         loop={true}
         speed={850}
+        coverflowEffect={{
+          rotate: 25,
+          stretch: 0,
+          depth: 100,
+          modifier: 1,
+          slideShadows: true,
+        }}
         autoplay={
           reducedMotion
             ? false
             : {
-                delay: 3600,
+                delay: 2600,
                 disableOnInteraction: false,
                 pauseOnMouseEnter: true,
               }
@@ -290,10 +349,10 @@ function HeroCarousel() {
             slidesPerGroup: 1,
             spaceBetween: 0,
           },
-          700: {
-            slidesPerView: 3,
+          768: {
+            slidesPerView: 2.5,
             slidesPerGroup: 1,
-            spaceBetween: -22,
+            spaceBetween: 0,
           },
         }}
         a11y={{
@@ -328,14 +387,40 @@ export default function Home() {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
+    const motion = gsap.matchMedia();
     const ctx = gsap.context(() => {
-      gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out", delay: 0.15 });
-      gsap.from(".hero-photo", { y: 70, opacity: 0, rotate: 0, duration: 1, stagger: 0.12, ease: "power3.out", delay: 0.55 });
-      gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => gsap.from(el, { y: 38, opacity: 0, duration: 0.85, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 86%", once: true } }));
-      gsap.utils.toArray<HTMLElement>(".float-card").forEach((el, i) => gsap.to(el, { y: i % 2 ? -11 : 10, duration: 2.5 + i * 0.2, yoyo: true, repeat: -1, ease: "sine.inOut" }));
-      gsap.from(".metric strong", { textContent: 0, duration: 1.8, snap: { textContent: 1 }, ease: "power1.out", scrollTrigger: { trigger: ".metrics", start: "top 85%", once: true } });
+      motion.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".hero-copy > *", { y: 28, opacity: 0, duration: 0.9, stagger: 0.12, ease: "power3.out", delay: 0.15 });
+        gsap.from(".hero-photo", { y: 70, opacity: 0, rotate: 0, duration: 1, stagger: 0.12, ease: "power3.out", delay: 0.55 });
+        gsap.utils.toArray<HTMLElement>(".reveal").forEach((el) => gsap.from(el, { y: 38, opacity: 0, duration: 0.85, ease: "power2.out", clearProps: "transform,opacity", scrollTrigger: { trigger: el, start: "top 86%", once: true } }));
+        gsap.utils.toArray<HTMLImageElement>(".service-card img, .article-card img").forEach((img) => {
+          gsap.from(img, {
+            autoAlpha: 0,
+            clipPath: "inset(7% 0 0)",
+            duration: 0.85,
+            ease: "power2.out",
+            scrollTrigger: { trigger: img, start: "top 90%", once: true },
+          });
+        });
+        gsap.utils.toArray<HTMLElement>(".float-card").forEach((el, i) => gsap.to(el, { y: i % 2 ? -11 : 10, duration: 2.5 + i * 0.2, yoyo: true, repeat: -1, ease: "sine.inOut" }));
+        const aboutTimeline = gsap.timeline({
+          scrollTrigger: { trigger: ".about", start: "top 76%", once: true },
+        });
+        aboutTimeline
+          .from(".about .section-intro > *", { y: 24, opacity: 0, duration: 0.75, stagger: 0.12, ease: "power3.out" })
+          .from(".about-image-card", { scale: 0.96, opacity: 0, duration: 0.85, stagger: 0.15, ease: "power3.out" }, "-=0.25");
+        const metricsTimeline = gsap.timeline({
+          scrollTrigger: { trigger: ".metrics", start: "top 86%", once: true },
+        });
+        metricsTimeline
+          .from(".metrics .metric strong, .metrics .metric > span", { y: 18, opacity: 0, duration: 0.65, stagger: 0.12, ease: "power3.out" })
+          .from(".metrics .metric-value", { textContent: 0, duration: 1.6, snap: { textContent: 1 }, ease: "power1.out" }, "-=0.25");
+      });
     }, page);
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      motion.revert();
+    };
   }, []);
 
   useEffect(() => {
@@ -369,50 +454,282 @@ export default function Home() {
     </section>
 
     <section className="about section" id="about">
-      <div className="section-intro reveal"><Star /><h2>We help businesses of every size build strong teams, by<br className="desktop" /> matching them with people who fit the role, the culture and<br className="desktop" /> the budget.</h2></div>
+        <div className="section-intro">
+        <span className="testimonial-badge"><b>✦</b> Businesses</span>
+        <h2>We help businesses of every size build strong teams, by matching them with people who fit the role, the culture and the budget.</h2>
+      </div>
       <div className="about-collage">
         <div className="dot-globe" />
-        <Image className="float-card about-small one" src={businesses} alt="Businesses" />
-        <Image className="float-card about-main" src={businesses01} alt="A team discussing their next hire" />
-        <Image className="float-card about-small two" src={businesses02} alt="Colleagues meeting in an office" />
+          <div className="float-card about-image-card about-small one">
+            <div className="about-image-frame">
+              <Image className="about-card-image" src={businesses} alt="Businesses" />
+            </div>
+          </div>
+          <div className="float-card about-image-card about-main">
+            <div className="about-image-frame">
+              <Image className="about-card-image" src={businesses01} alt="A team discussing their next hire" />
+            </div>
+          </div>
+          <div className="float-card about-image-card about-small two">
+            <div className="about-image-frame">
+              <Image className="about-card-image" src={businesses02} alt="Colleagues meeting in an office" />
+            </div>
+          </div>
+        </div>
+      <div className="metrics">
+        <div className="metric"><strong><span className="metric-value">98</span> +</strong><span>Successful<br />placements</span></div>
+        <div className="metric"><strong><span className="metric-value">98</span> +</strong><span>Client companies<br />served</span></div>
+        <div className="metric"><strong><span className="metric-value">98</span> +</strong><span>Days to a ready<br />shortlist</span></div>
       </div>
-      <div className="metrics reveal"><div className="metric"><strong>98</strong><span>Successful<br />placements</span></div><div className="metric"><strong>98</strong><span>Client companies<br />served</span></div><div className="metric"><strong>98</strong><span>Days to a ready<br />shortlist</span></div></div>
     </section>
 
     <section className="why panel-sky section" id="why">
-      <div className="section-intro reveal"><Badge>WHY CHOOSE US</Badge><h2>Make hiring easy, <i>simplify</i> your HR</h2><p>No long contracts, no hidden charges and no pile of irrelevant CVs.<br />Just a team that delivers.</p></div>
-      <div className="benefits">{[["◎", "One fixed monthly fee", "Unlimited hiring requirements under one predictable monthly bill. No cost surprises."], ["◉", "Focused on your ROI", "We measure success by quality of hire and time saved, not by how many resumes we send."], ["▥", "Plans for every size", "From a ten-person startup to a large enterprise, your hiring plan is built around your team."], ["♧", "A dedicated team", "Your own HR executive and account manager, reachable whenever an urgent need comes up."]].map(([icon, title, copy]) => <article className="benefit reveal" key={title}><span className="icon">{icon}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
-      <a className="button" href="#contact">Get Started</a>
+      <div className="why-contener">
+          <div className="section-intro reveal"><Badge>WHY CHOOSE US</Badge><h2>Make hiring easy, <i>simplify</i> your HR</h2><p>No long contracts, no hidden charges and no pile of irrelevant CVs.<br />Just a team that delivers.</p></div>
+          <div className="benefits">{[["◎", "One fixed monthly fee", "Unlimited hiring requirements under one predictable monthly bill. No cost surprises."], ["◉", "Focused on your ROI", "We measure success by quality of hire and time saved, not by how many resumes we send."], ["▥", "Plans for every size", "From a ten-person startup to a large enterprise, your hiring plan is built around your team."], ["♧", "A dedicated team", "Your own HR executive and account manager, reachable whenever an urgent need comes up."]].map(([icon, title, copy]) => <article className="benefit reveal" key={title}><span className="icon">{icon}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
+          <a className="button reveal" href="#contact">Get Started</a>
+      </div>
+      
     </section>
 
     <section className="services section" id="services">
-      <Breadcrumb items={[{ label: "Home", href: "#home" }, { label: "Services" }]} />
-      <div className="section-intro reveal"><Star /><h2>Hiring services that <i>strengthen</i><br /> your business</h2><p>One permanent hire or a full contract team for a new project, we have<br className="desktop" /> a model that fits.</p><ActionButton href="#contact">Learn More</ActionButton></div>
-      <div className="service-grid">{services.map((item) => <article className="service-card reveal" key={item.title}><small>{item.tag}</small><h3>{item.title}</h3><Image src={logo} alt={item.title} /><p>{item.text}</p></article>)}</div>
+      <div className="why-contener">
+        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Hiring Services</span><h2>Hiring services that <i>strengthen</i><br /> your business</h2><p>One permanent hire or a full contract team for a new project, we have<br className="desktop" /> a model that fits.</p><ActionButton href="#contact">Learn More</ActionButton></div>
+        <div className="service-grid">{services.map((item) => <article className="service-card reveal" key={item.title}><small>{item.tag}</small><h3>{item.title}</h3><Image src={item.image} alt={item.title} /><p>{item.text}</p></article>)}</div>
+      </div>
     </section>
 
     <section className="process panel-dark section">
-      <div className="section-intro reveal"><Star /><h2>A simple hiring process, step<br /> by <i>step</i></h2><p>Six clear stages, so you always know where your hiring stands.</p></div>
-      <div className="process-grid">{steps.map(([icon, title, copy], i) => <article className="step reveal" key={title}><div className="step-head"><span className="icon">{icon}</span><small>STEP 0{i + 1}</small></div><h3>{title}</h3><p>{copy}</p></article>)}</div>
+      <div className="why-contener">
+        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Hiring Proces</span><h2>A simple hiring process, step<br /> by <i>step</i></h2><p>Six clear stages, so you always know where your hiring stands.</p></div>
+        <div className="process-grid">{steps.map(([icon, title, copy], i) => <article className="step reveal" key={title}><div className="step-head"><span className="icon">{icon}</span><small>STEP 0{i + 1}</small></div><h3>{title}</h3><p>{copy}</p></article>)}</div>
+      </div>
     </section>
 
     <section className="testimonials section">
-      <div className="section-intro reveal"><Star /><h2>What our <i>clients</i> are saying</h2><p>Businesses that trust us with their hiring.</p></div>
-      <TestimonialCarousel />
+      <div className="why-contener">
+        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Testimonials</span><h2>What our <i>clients</i> are saying</h2><p>Businesses that trust us with their hiring.</p></div>
+        <TestimonialCarousel />
+      </div>
     </section>
 
-    <section className="insights section">
-      <div className="section-intro reveal"><Badge>BLOG AND ARTICLES</Badge><h2>Discover the latest <i>insights</i></h2><p>Practical hiring tips for founders, managers and HR teams.</p></div>
-      <div className="article-grid">{articles.map(([image, title, copy]) => <article className="article-card reveal" key={title}><Image src={logo} alt="" /><h3>{title}</h3><p>{copy}</p><a className="button" href="#contact">Read more</a></article>)}</div>
-    </section>
+  <section className="insights section">
+    <div className="why-contener">
+      <div className="section-intro reveal">
+        <Badge>BLOG AND ARTICLES</Badge>
+        <h2>Discover the latest <i>insights</i></h2>
+        <p>Practical hiring tips for founders, managers and HR teams.</p>
+      </div>
+      <div className="article-grid">
+        {articles.map((item) => (
+          <article className="article-card reveal" key={item.id}>
+            <Image
+              src={item.image}
+              alt={item.title}
+              width={800}
+              height={500}
+            />
 
-    <section className="contact section" id="contact">
-      <div className="contact-info"><Badge>CONTACT US</Badge><h2>Let’s talk about your <i>hiring</i></h2><p>Share your requirement and explore the right hiring model for your team.</p><ActionButton href="#enquiry">Start an enquiry</ActionButton></div>
-      <form className="contact-form" id="enquiry" action="#contact"><div><label>Full name<input placeholder="Your name" autoComplete="name" /></label><label>Email<input type="email" placeholder="you@company.com" autoComplete="email" /></label></div><div><label>Contact number<input placeholder="Your number" autoComplete="tel" /></label><label>Subject<input placeholder="What are you hiring for?" /></label></div><label>Message<textarea placeholder="Roles, team size and timeline" /></label><button className="button" type="submit">Send Enquiry</button></form>
-    </section>
+            <h3>{item.title}</h3>
+            <p>{item.copy}</p>
 
-    <section className="cta panel-cta section"><div className="cta-content reveal"><Badge>JOIN US</Badge><h2>Build your dream team with<br /><i>Goyal Infotech</i></h2><p>Tell us who you need. We’ll take care of the search, screening and<br className="desktop" /> joining.</p><ActionButton href="#contact" variant="white">Get Started</ActionButton></div><Image className="cta-sticker" src={logo} alt="A happy colleague at work" /></section>
+            <a className="button" href="#contact">
+              Read more
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
-    <footer className="footer"><div className="footer-main"><div><a className="logo footer-logo" href="#home"><span>Goyal<sup>®</sup></span><small>Infotech</small></a><p className="footer-note">People-first hiring for teams ready to grow.</p></div><div className="footer-col"><b>Quick links</b><a href="#about">About us</a><a href="#services">Services</a><a href="#contact">Contact</a></div><div className="footer-col"><b>Services</b><a href="#services">IT Recruitment</a><a href="#services">Non-IT Recruitment</a><a href="#services">Contract Staffing</a><a href="#services">Pay-as-you-go HR</a></div></div><div className="footer-slogan">Hire Better.</div><div className="copyright"><span>© {new Date().getFullYear()} Goyal Infotech.</span><a href="#home">Back to top ↑</a></div></footer>
+
+    
+<section className="section contact-section" id="contact">
+  <div className="why-contener">
+    <div className="contact">
+
+      {/* Left Contact Information */}
+      <div className="contact-info reveal">
+        <Badge>✦ CONTACT US</Badge>
+
+        <h2>
+          Let’s talk about your <i>hiring</i>
+        </h2>
+
+        <p>
+          Share your requirement and we’ll get back within one
+          working day.
+        </p>
+
+        <div className="contact-details">
+          <div>
+            <strong>Office</strong>
+            <p>[Office address], Mumbai, Maharashtra</p>
+          </div>
+
+          <div>
+            <strong>Phone</strong>
+            <p>+91 XXXXXX XXXXX</p>
+          </div>
+
+          <div>
+            <strong>Email</strong>
+            <p>info@yourdomain.com · hello@yourdomain.com</p>
+          </div>
+
+          <div>
+            <strong>Looking for a job?</strong>
+            <p>Send your CV to careers@yourdomain.com</p>
+          </div>
+        </div>
+      </div>
+
+      {/* Right Contact Form */}
+      <form className="contact-form reveal" id="enquiry" action="#contact">
+
+        <div className="form-row">
+          <label>
+            Full name
+            <input type="text" placeholder="Your name" autoComplete="name" required />
+          </label>
+
+          <label>
+            Email
+            <input type="email" placeholder="you@company.com" autoComplete="email" required />
+          </label>
+        </div>
+
+        <div className="form-row">
+          <label>
+            Contact number
+            <input type="tel" placeholder="+91" autoComplete="tel" required />
+          </label>
+
+          <label>
+            Subject
+            <input type="text" placeholder="e.g. Hiring 3 developers" />
+          </label>
+        </div>
+
+        <label>
+          Message
+          <textarea placeholder="Roles, team size and timeline" rows={5} required />
+        </label>
+
+        <button className="button contact-submit" type="submit">
+          Send Enquiry
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+
+    <section className="cta panel-cta section"><div className="cta-content reveal"><Badge>JOIN US</Badge><h2>Build your dream team with<br /><i>Goyal Infotech</i></h2><p>Tell us who you need. We’ll take care of the search, screening and<br className="desktop" /> joining.</p><ActionButton href="#contact" variant="white">Get Started</ActionButton></div></section>
+
+
+    <footer className="site-footer">
+      <div className="footer-container reveal">
+        <div className="footer-top">
+          <div className="footer-brand-col">
+            <a href="http://localhost:3000/" className="footer-logo">
+              <Image src={logo} alt="Goyal Infotech logo" />
+            </a>
+          <div className="newsletter">
+            <label htmlFor="newsletter-email">
+              Subscribe to our newsletter
+            </label>
+
+            <form onSubmit={(e) => e.preventDefault()}>
+              <div>
+                <input
+                  id="newsletter-email"
+                  type="email"
+                  placeholder="Enter your email"
+                  required
+                />
+                <button type="submit">Subscribe</button>
+              </div>
+            </form>
+          </div>
+          </div>
+
+          <div className="footer-columns">
+            <div className="footer-col">
+              <h3 className="footer-col-heading">Quick Click</h3>
+              <ul>
+                <li>
+                  <a href="http://localhost:3000/#about">About us</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/#process">Our process</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/#careers">Careers</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/#contact">Contact</a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h3 className="footer-col-heading">Services</h3>
+              <ul>
+                <li>
+                  <a href="http://localhost:3000/#services">IT Recruitment</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/#services">Non-IT Recruitment</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/#services">Contract Staffing</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/#services">Pay-as-you-go HR</a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="footer-col">
+              <h3 className="footer-col-heading">Follow us</h3>
+              <ul>
+                <li>
+                  <a href="http://localhost:3000/#">LinkedIn</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/#">Facebook</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/#">Instagram</a>
+                </li>
+                <li>
+                  <a href="http://localhost:3000/privacy-policy">Terms &amp; Privacy</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div className="footer-wordmark" aria-hidden="true">
+          Hire Better.
+        </div>
+
+        <div className="footer-bottom">
+          <p className="footer-copyright">
+            © 2026 Goyal Infotech. All rights reserved.
+          </p>
+          <div className="footer-credits">
+            <a className="footer-location" href="" target="_blank" rel="noopener noreferrer">Malad</a>
+            <a className="footer-location" href="" target="_blank" rel="noopener noreferrer">Mumbai</a>
+            <a className="footer-location" href="" target="_blank" rel="noopener noreferrer">India</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    
   </main>;
 }
