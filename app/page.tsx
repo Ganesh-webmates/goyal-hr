@@ -13,6 +13,7 @@ import dropdownArrow from '@/public/images/icon/dropdown-arrow.png';
 import businesses from '@/public/images/businesses01.jpg';
 import businesses01 from '@/public/images/businesses01.jpg';
 import businesses02 from '@/public/images/businesses01.jpg';
+import Link from "next/link";
 
 const services = [
   {
@@ -138,11 +139,11 @@ function usePrefersReducedMotion() {
 }
 
 function ActionButton({ href, children, variant = "primary", className = "", onClick }: { href: string; children: React.ReactNode; variant?: "primary" | "dark" | "white"; className?: string; onClick?: () => void }) {
-  return <a className={`button ${variant === "dark" ? "button-dark" : variant === "white" ? "button-white" : ""} ${className}`.trim()} href={href} onClick={onClick}>{children}</a>;
+  return <Link className={`button ${variant === "dark" ? "button-dark" : variant === "white" ? "button-white" : ""} ${className}`.trim()} href={href} onClick={onClick}>{children}</Link>;
 }
 
 function Breadcrumb({ items }: { items: { label: string; href?: string }[] }) {
-  return <nav className="breadcrumb" aria-label="Breadcrumb"><ol>{items.map((item, index) => <li key={item.label}>{index > 0 && <span aria-hidden="true">/</span>}{item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}</li>)}</ol></nav>;
+  return <nav className="breadcrumb" aria-label="Breadcrumb"><ol>{items.map((item, index) => <li key={item.label}>{index > 0 && <span aria-hidden="true">/</span>}{item.href ? <Link href={item.href}>{item.label}</Link> : <span aria-current="page">{item.label}</span>}</li>)}</ol></nav>;
 }
 
 function SiteHeader({ activeSection, scrolled }: { activeSection: string; scrolled: boolean }) {
@@ -182,26 +183,26 @@ function SiteHeader({ activeSection, scrolled }: { activeSection: string; scroll
 
   return <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
     <nav className="nav container" aria-label="Main navigation" ref={navRef}>
-      <a className="logo" href="#home" onClick={closeMenus} aria-label="Goyal Infotech home">
+      <Link className="logo" href="#home" onClick={closeMenus} aria-label="Goyal Infotech home">
         <Image className="logo-image" src={logo} alt="Goyal Infotech logo" />
-      </a>
+      </Link>
       <div className="nav-links">
-        <a href="#home" className="nav-link" onClick={closeMenus} {...active("home")}>Home</a>
-        <a href="#about" className="nav-link" onClick={closeMenus} {...active("about")}>About us</a>
+        <Link href="#home" className="nav-link" onClick={closeMenus} {...active("home")}>Home</Link>
+        <Link href="#about" className="nav-link" onClick={closeMenus} {...active("about")}>About us</Link>
         <div className="nav-dropdown">
           <button className="nav-dropdown-trigger nav-link" type="button" ref={servicesTrigger} aria-expanded={servicesOpen} aria-controls="services-menu" onClick={() => setServicesOpen((open) => !open)} onKeyDown={(event) => { if (event.key === "ArrowDown") { event.preventDefault(); setServicesOpen(true); requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#services-menu a")?.focus()); } }} {...active("services")}>Services <span aria-hidden="true"><Image className="dropdown-icon" src={dropdownArrow} alt="Dropdown Arrow" /></span></button>
-          {servicesOpen && <div className="services-menu" id="services-menu" aria-label="Services"><a href="#services" onClick={closeMenus}>IT Recruitment</a><a href="#services" onClick={closeMenus}>Non-IT Recruitment</a><a href="#services" onClick={closeMenus}>IT Contract Staffing</a><a href="#services" onClick={closeMenus}>Pay-as-you-go HR</a></div>}
+          {servicesOpen && <div className="services-menu" id="services-menu" aria-label="Services"><Link href="#services" onClick={closeMenus}>IT Recruitment</Link><Link href="#services" onClick={closeMenus}>Non-IT Recruitment</Link><Link href="#services" onClick={closeMenus}>IT Contract Staffing</Link><Link href="#services" onClick={closeMenus}>Pay-as-you-go HR</Link></div>}
         </div>
-        <a href="#contact" className="nav-link" onClick={closeMenus} {...active("contact")}>Contact</a>
+        <Link href="#contact" className="nav-link" onClick={closeMenus} {...active("contact")}>Contact</Link>
       </div>
       <ActionButton className="header-cta" href="#contact">Hire Talent</ActionButton>
       <button ref={mobileTrigger} className="mobile-toggle" type="button" aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"} aria-expanded={mobileOpen} aria-controls="mobile-menu" onClick={() => setMobileOpen((open) => !open)}><span /><span /></button>
       <div className={`mobile-menu ${mobileOpen ? "is-open" : ""}`} id="mobile-menu" aria-hidden={!mobileOpen}>
-        <a href="#home" className="nav-link" onClick={closeMenus} {...active("home")}>Home</a>
-        <a href="#about" className="nav-link" onClick={closeMenus} {...active("about")}>About us</a>
+        <Link href="#home" className="nav-link" onClick={closeMenus} {...active("home")}>Home</Link>
+        <Link href="#about" className="nav-link" onClick={closeMenus} {...active("about")}>About us</Link>
         <button type="button" className="mobile-services-trigger" aria-expanded={servicesOpen} aria-controls="mobile-services-menu" onClick={() => setServicesOpen((open) => !open)}>Services <span aria-hidden="true"><Image className="logo-image" src={dropdownArrow} alt="Dropdown Arrow" /></span></button>
-        {servicesOpen && <div className="mobile-services" id="mobile-services-menu"><a href="#services" className="nav-link" onClick={closeMenus}>IT Recruitment</a><a href="#services" className="nav-link" onClick={closeMenus}>Non-IT Recruitment</a><a href="#services" className="nav-link" onClick={closeMenus}>IT Contract Staffing</a><a href="#services" className="nav-link" onClick={closeMenus}>Pay-as-you-go HR</a></div>}
-        <a href="#contact" className="nav-link" onClick={closeMenus} {...active("contact")}>Contact</a>
+        {servicesOpen && <div className="mobile-services" id="mobile-services-menu"><Link href="#services" className="nav-link" onClick={closeMenus}>IT Recruitment</Link><Link href="#services" className="nav-link" onClick={closeMenus}>Non-IT Recruitment</Link><Link href="#services" className="nav-link" onClick={closeMenus}>IT Contract Staffing</Link><Link href="#services" className="nav-link" onClick={closeMenus}>Pay-as-you-go HR</Link></div>}
+        <Link href="#contact" className="nav-link" onClick={closeMenus} {...active("contact")}>Contact</Link>
         <ActionButton href="#contact" onClick={closeMenus}>Hire Talent</ActionButton>
       </div>
     </nav>
@@ -243,33 +244,6 @@ function TestimonialCarousel() {
     enabled: true,
     onlyInViewport: true,
   }}
-  // navigation={{
-  //   prevEl: previousButton.current,
-  //   nextEl: nextButton.current,
-  // }}
-  // pagination={{
-  //   el: pagination.current,
-  //   clickable: true,
-  // }}
-  // onBeforeInit={(swiper) => {
-  //   const nav = swiper.params.navigation;
-
-  //   if (typeof nav === "object" && nav) {
-  //     nav.prevEl = previousButton.current;
-  //     nav.nextEl = nextButton.current;
-  //   }
-
-  //   const dots = swiper.params.pagination;
-
-  //   if (typeof dots === "object" && dots) {
-  //     dots.el = pagination.current;
-  //   }
-  // }}
-  // a11y={{
-  //   prevSlideMessage: "Previous testimonials",
-  //   nextSlideMessage: "Next testimonials",
-  //   paginationBulletMessage: "Go to testimonial {{index}}",
-  // }}
   breakpoints={{
     640: {
       slidesPerView: 2,
@@ -385,6 +359,7 @@ export default function Home() {
   const page = useRef<HTMLElement>(null);
   const [activeSection, setActiveSection] = useState("home");
   const [scrolled, setScrolled] = useState(false);
+  const [openFooterColumn, setOpenFooterColumn] = useState<number | null>(null);
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const motion = gsap.matchMedia();
@@ -487,28 +462,38 @@ export default function Home() {
       <div className="why-contener">
           <div className="section-intro reveal"><Badge>WHY CHOOSE US</Badge><h2>Make hiring easy, <i>simplify</i> your HR</h2><p>No long contracts, no hidden charges and no pile of irrelevant CVs.<br />Just a team that delivers.</p></div>
           <div className="benefits">{[["◎", "One fixed monthly fee", "Unlimited hiring requirements under one predictable monthly bill. No cost surprises."], ["◉", "Focused on your ROI", "We measure success by quality of hire and time saved, not by how many resumes we send."], ["▥", "Plans for every size", "From a ten-person startup to a large enterprise, your hiring plan is built around your team."], ["♧", "A dedicated team", "Your own HR executive and account manager, reachable whenever an urgent need comes up."]].map(([icon, title, copy]) => <article className="benefit reveal" key={title}><span className="icon">{icon}</span><h3>{title}</h3><p>{copy}</p></article>)}</div>
-          <a className="button reveal" href="#contact">Get Started</a>
+          <Link className="button reveal" href="#contact">Get Started</Link>
       </div>
       
     </section>
 
     <section className="services section" id="services">
       <div className="why-contener">
-        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Hiring Services</span><h2>Hiring services that <i>strengthen</i><br /> your business</h2><p>One permanent hire or a full contract team for a new project, we have<br className="desktop" /> a model that fits.</p><ActionButton href="#contact">Learn More</ActionButton></div>
+        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Hiring Services</span>
+        <h2>Hiring services that <i>strengthen</i><br /> your business</h2>
+        <p>One permanent hire or a full contract team for a new project, we have<br className="desktop" /> a model that fits.</p>
+        <ActionButton href="#contact">Learn More</ActionButton>
+        </div>
         <div className="service-grid">{services.map((item) => <article className="service-card reveal" key={item.title}><small>{item.tag}</small><h3>{item.title}</h3><Image src={item.image} alt={item.title} /><p>{item.text}</p></article>)}</div>
       </div>
     </section>
 
     <section className="process panel-dark section">
       <div className="why-contener">
-        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Hiring Proces</span><h2>A simple hiring process, step<br /> by <i>step</i></h2><p>Six clear stages, so you always know where your hiring stands.</p></div>
+        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Hiring Proces</span>
+        <h2>A simple hiring process, step<br /> by <i>step</i></h2>
+        <p>Six clear stages, so you always know where your hiring stands.</p>
+        </div>
         <div className="process-grid">{steps.map(([icon, title, copy], i) => <article className="step reveal" key={title}><div className="step-head"><span className="icon">{icon}</span><small>STEP 0{i + 1}</small></div><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div>
     </section>
 
     <section className="testimonials section">
       <div className="why-contener">
-        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Testimonials</span><h2>What our <i>clients</i> are saying</h2><p>Businesses that trust us with their hiring.</p></div>
+        <div className="section-intro reveal"><span className="testimonial-badge"><b>✦</b> Testimonials</span>
+        <h2>What our <i>clients</i> are saying</h2>
+        <p>Businesses that trust us with their hiring.</p>
+        </div>
         <TestimonialCarousel />
       </div>
     </section>
@@ -533,9 +518,9 @@ export default function Home() {
             <h3>{item.title}</h3>
             <p>{item.copy}</p>
 
-            <a className="button" href="#contact">
+            <Link className="button" href="#contact">
               Read more
-            </a>
+            </Link>
           </article>
         ))}
       </div>
@@ -634,9 +619,9 @@ export default function Home() {
       <div className="footer-container reveal">
         <div className="footer-top">
           <div className="footer-brand-col">
-            <a href="http://localhost:3000/" className="footer-logo">
+            <Link href="http://localhost:3000/" className="footer-logo">
               <Image src={logo} alt="Goyal Infotech logo" />
-            </a>
+            </Link>
           <div className="newsletter">
             <label htmlFor="newsletter-email">
               Subscribe to our newsletter
@@ -657,56 +642,83 @@ export default function Home() {
           </div>
 
           <div className="footer-columns">
-            <div className="footer-col">
+            <div className={`footer-col${openFooterColumn === 0 ? " is-open" : ""}`}>
               <h3 className="footer-col-heading">Quick Click</h3>
-              <ul>
+              <button
+                className="footer-col-toggle"
+                type="button"
+                aria-expanded={openFooterColumn === 0}
+                aria-controls="footer-links-quick-click"
+                onClick={() => setOpenFooterColumn(openFooterColumn === 0 ? null : 0)}
+              >
+                Quick Click
+              </button>
+              <ul id="footer-links-quick-click">
                 <li>
-                  <a href="http://localhost:3000/#about">About us</a>
+                  <Link href="http://localhost:3000/#about">About us</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/#process">Our process</a>
+                  <Link href="http://localhost:3000/#process">Our process</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/#careers">Careers</a>
+                  <Link href="http://localhost:3000/#careers">Careers</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/#contact">Contact</a>
+                  <Link href="http://localhost:3000/#contact">Contact</Link>
                 </li>
               </ul>
             </div>
 
-            <div className="footer-col">
+            <div className={`footer-col${openFooterColumn === 1 ? " is-open" : ""}`}>
               <h3 className="footer-col-heading">Services</h3>
-              <ul>
+              <button
+                className="footer-col-toggle"
+                type="button"
+                aria-expanded={openFooterColumn === 1}
+                aria-controls="footer-links-services"
+                onClick={() => setOpenFooterColumn(openFooterColumn === 1 ? null : 1)}
+              >
+                Services
+              </button>
+              <ul id="footer-links-services">
                 <li>
-                  <a href="http://localhost:3000/#services">IT Recruitment</a>
+                  <Link href="http://localhost:3000/#services">IT Recruitment</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/#services">Non-IT Recruitment</a>
+                  <Link href="http://localhost:3000/#services">Non-IT Recruitment</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/#services">Contract Staffing</a>
+                  <Link href="http://localhost:3000/#services">Contract Staffing</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/#services">Pay-as-you-go HR</a>
+                  <Link href="http://localhost:3000/#services">Pay-as-you-go HR</Link>
                 </li>
               </ul>
             </div>
 
-            <div className="footer-col">
+            <div className={`footer-col${openFooterColumn === 2 ? " is-open" : ""}`}>
               <h3 className="footer-col-heading">Follow us</h3>
-              <ul>
+              <button
+                className="footer-col-toggle"
+                type="button"
+                aria-expanded={openFooterColumn === 2}
+                aria-controls="footer-links-follow-us"
+                onClick={() => setOpenFooterColumn(openFooterColumn === 2 ? null : 2)}
+              >
+                Follow us
+              </button>
+              <ul id="footer-links-follow-us">
                 <li>
-                  <a href="http://localhost:3000/#">LinkedIn</a>
+                  <Link href="http://localhost:3000/#">LinkedIn</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/#">Facebook</a>
+                  <Link href="http://localhost:3000/#">Facebook</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/#">Instagram</a>
+                  <Link href="http://localhost:3000/#">Instagram</Link>
                 </li>
                 <li>
-                  <a href="http://localhost:3000/privacy-policy">Terms &amp; Privacy</a>
+                  <Link href="http://localhost:3000/privacy-policy">Terms &amp; Privacy</Link>
                 </li>
               </ul>
             </div>
@@ -722,9 +734,9 @@ export default function Home() {
             © 2026 Goyal Infotech. All rights reserved.
           </p>
           <div className="footer-credits">
-            <a className="footer-location" href="" target="_blank" rel="noopener noreferrer">Malad</a>
-            <a className="footer-location" href="" target="_blank" rel="noopener noreferrer">Mumbai</a>
-            <a className="footer-location" href="" target="_blank" rel="noopener noreferrer">India</a>
+            <Link className="footer-location" href="" target="_blank" rel="noopener noreferrer">Malad</Link>
+            <Link className="footer-location" href="" target="_blank" rel="noopener noreferrer">Mumbai</Link>
+            <Link className="footer-location" href="" target="_blank" rel="noopener noreferrer">India</Link>
           </div>
         </div>
       </div>
