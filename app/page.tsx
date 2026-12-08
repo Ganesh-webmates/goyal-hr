@@ -7,13 +7,13 @@ import { EffectCoverflow, A11y, Autoplay, Keyboard, Navigation, Pagination } fro
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import "swiper/css/effect-coverflow";
+import Link from "next/link";
 import Image from "next/image";
 import logo from '@/public/images/logo.png';
 import dropdownArrow from '@/public/images/icon/dropdown-arrow.png';
 import businesses from '@/public/images/businesses01.jpg';
 import businesses01 from '@/public/images/businesses01.jpg';
 import businesses02 from '@/public/images/businesses01.jpg';
-import Link from "next/link";
 
 const services = [
   {
@@ -28,18 +28,7 @@ const services = [
     image: businesses01,
     text: "Sales, finance, operations, admin and customer-service roles, filled with people ready from day one."
   },
-  {
-    tag: "STAFFING",
-    title: "IT Contract Staffing",
-    image: businesses02,
-    text: "Contract and project-based IT talent, onsite or offsite. We handle payroll and paperwork."
-  },
-  {
-    tag: "FLEXIBLE",
-    title: "Pay-as-you-go HR",
-    image: businesses01,
-    text: "Dedicated HR staff for ongoing hiring, billed monthly after the work is done. Scale any month."
-  },
+
 ];
 
 const steps = [
@@ -92,37 +81,6 @@ const heroPhotos = [
     alt: "Professional teamwork",
   },
 ];
-
-
-
-const articles = [
-  {
-    id: 1,
-    image: "/images/swiper-img01.jpg",
-    title: "5 signs it’s time to outsource your hiring",
-    copy: "Roles staying open for weeks? Here’s how to tell when an outside recruiter will save you time and money."
-  },
-  {
-    id: 2,
-    image: "/images/swiper-img02.jpg",
-    title: "Contract staff or full-time hire: which fits your project?",
-    copy: "A plain look at cost, speed and flexibility to help you pick the right model for your next IT project."
-  },
-  {
-    id: 3,
-    image: "/images/swiper-img03.jpg",
-    title: "How a monthly HR plan keeps hiring costs in control",
-    copy: "Why growing companies are moving from per-hire fees to a fixed monthly model, and what to look for."
-  },
-  {
-    id: 4,
-    image: "/images/swiper-img03.jpg",
-    title: "How a monthly HR plan keeps hiring costs in control",
-    copy: "Why growing companies are moving from per-hire fees to a fixed monthly model, and what to look for."
-  }
-];
-
-
 function Badge({ children }: { children: React.ReactNode }) { return <span className="badge"><b>✦</b> {children}</span>; }
 function Star() { return <span className="star">✦</span>; }
 
@@ -190,8 +148,15 @@ function SiteHeader({ activeSection, scrolled }: { activeSection: string; scroll
         <Link href="#home" className="nav-link" onClick={closeMenus} {...active("home")}>Home</Link>
         <Link href="#about" className="nav-link" onClick={closeMenus} {...active("about")}>About us</Link>
         <div className="nav-dropdown">
-          <button className="nav-dropdown-trigger nav-link" type="button" ref={servicesTrigger} aria-expanded={servicesOpen} aria-controls="services-menu" onClick={() => setServicesOpen((open) => !open)} onKeyDown={(event) => { if (event.key === "ArrowDown") { event.preventDefault(); setServicesOpen(true); requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#services-menu a")?.focus()); } }} {...active("services")}>Services <span aria-hidden="true"><Image className="dropdown-icon" src={dropdownArrow} alt="Dropdown Arrow" /></span></button>
-          {servicesOpen && <div className="services-menu" id="services-menu" aria-label="Services"><Link href="#services" onClick={closeMenus}>IT Recruitment</Link><Link href="#services" onClick={closeMenus}>Non-IT Recruitment</Link><Link href="#services" onClick={closeMenus}>IT Contract Staffing</Link><Link href="#services" onClick={closeMenus}>Pay-as-you-go HR</Link></div>}
+          <button className="nav-dropdown-trigger nav-link" type="button" ref={servicesTrigger} aria-expanded={servicesOpen} aria-controls="services-menu" onClick={() => setServicesOpen((open) => !open)} onKeyDown={(event) => { if (event.key === "ArrowDown") { event.preventDefault(); setServicesOpen(true); requestAnimationFrame(() => document.querySelector<HTMLAnchorElement>("#services-menu a")?.focus()); } }} {...active("services")}>Services 
+            <span aria-hidden="true">
+             <Image className="dropdown-icon" src={dropdownArrow} alt="Dropdown Arrow" />
+            </span>
+          </button>
+          {servicesOpen && <div className="services-menu" id="services-menu" aria-label="Services">
+            <Link href="#services" onClick={closeMenus}>IT Recruitment</Link>
+            <Link href="#services" onClick={closeMenus}>Non-IT Recruitment</Link>
+          </div>}
         </div>
         <Link href="#contact" className="nav-link" onClick={closeMenus} {...active("contact")}>Contact</Link>
       </div>
@@ -200,8 +165,15 @@ function SiteHeader({ activeSection, scrolled }: { activeSection: string; scroll
       <div className={`mobile-menu ${mobileOpen ? "is-open" : ""}`} id="mobile-menu" aria-hidden={!mobileOpen}>
         <Link href="#home" className="nav-link" onClick={closeMenus} {...active("home")}>Home</Link>
         <Link href="#about" className="nav-link" onClick={closeMenus} {...active("about")}>About us</Link>
-        <button type="button" className="mobile-services-trigger" aria-expanded={servicesOpen} aria-controls="mobile-services-menu" onClick={() => setServicesOpen((open) => !open)}>Services <span aria-hidden="true"><Image className="logo-image" src={dropdownArrow} alt="Dropdown Arrow" /></span></button>
-        {servicesOpen && <div className="mobile-services" id="mobile-services-menu"><Link href="#services" className="nav-link" onClick={closeMenus}>IT Recruitment</Link><Link href="#services" className="nav-link" onClick={closeMenus}>Non-IT Recruitment</Link><Link href="#services" className="nav-link" onClick={closeMenus}>IT Contract Staffing</Link><Link href="#services" className="nav-link" onClick={closeMenus}>Pay-as-you-go HR</Link></div>}
+        <button type="button" className="mobile-services-trigger" aria-expanded={servicesOpen} aria-controls="mobile-services-menu" onClick={() => setServicesOpen((open) => !open)}>Services 
+          <span aria-hidden="true">
+            <Image className="logo-image" src={dropdownArrow} alt="Dropdown Arrow" />
+          </span>
+        </button>
+        {servicesOpen && <div className="mobile-services" id="mobile-services-menu">
+          <Link href="#services" className="nav-link" onClick={closeMenus}>IT Recruitment</Link>
+          <Link href="#services" className="nav-link" onClick={closeMenus}>Non-IT Recruitment</Link>
+          </div>}
         <Link href="#contact" className="nav-link" onClick={closeMenus} {...active("contact")}>Contact</Link>
         <ActionButton href="#contact" onClick={closeMenus}>Hire Talent</ActionButton>
       </div>
@@ -263,16 +235,11 @@ function TestimonialCarousel() {
     <SwiperSlide key={name}>
       <article className="quote-card">
         <span className="avatar">{initials}</span>
-        <span className="sample">SAMPLE</span>
         <b className="quote-mark">“</b>
-
-        <p>
-          Goyal Infotech made hiring simple for us.
+        <p>Goyal Infotech made hiring simple for us.
           Every profile they shared was already screened,
           so we only met candidates worth our time.
-          The whole process was smooth, quick and well managed.
-        </p>
-
+          The whole process was smooth, quick and well managed.</p>
         <strong>{name}</strong>
         <small>{role}</small>
         <i>{name}</i>
@@ -284,10 +251,8 @@ function TestimonialCarousel() {
   </div>;
 }
 
-
 function HeroCarousel() {
   const reducedMotion = usePrefersReducedMotion();
-
   return (
     <div className="hero-gallery">
       <Swiper
@@ -335,17 +300,9 @@ function HeroCarousel() {
         }}
       >
         {heroPhotos.map((item) => (
-          <SwiperSlide
-            className="hero-image-slide"
-            key={item.id}
-          >
+          <SwiperSlide className="hero-image-slide" key={item.id}>
             <div className="hero-photo hero-carousel-photo">
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                sizes="(max-width: 700px) 100vw, 33vw"
-              />
+              <Image src={item.src} alt={item.alt} fill sizes="(max-width: 700px) 100vw, 33vw" />
             </div>
           </SwiperSlide>
         ))}
@@ -498,121 +455,84 @@ export default function Home() {
       </div>
     </section>
 
-  <section className="insights section">
-    <div className="why-contener">
-      <div className="section-intro reveal">
-        <Badge>BLOG AND ARTICLES</Badge>
-        <h2>Discover the latest <i>insights</i></h2>
-        <p>Practical hiring tips for founders, managers and HR teams.</p>
-      </div>
-      <div className="article-grid">
-        {articles.map((item) => (
-          <article className="article-card reveal" key={item.id}>
-            <Image
-              src={item.image}
-              alt={item.title}
-              width={800}
-              height={500}
-            />
-
-            <h3>{item.title}</h3>
-            <p>{item.copy}</p>
-
-            <Link className="button" href="#contact">
-              Read more
-            </Link>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-
-    
-<section className="section contact-section" id="contact">
+{/* <section className="section contact-section" id="contact">
   <div className="why-contener">
-    <div className="contact">
+  
+  </div>
+</section> */}
 
-      {/* Left Contact Information */}
-      <div className="contact-info reveal">
-        <Badge>✦ CONTACT US</Badge>
 
-        <h2>
-          Let’s talk about your <i>hiring</i>
-        </h2>
+    <section className="cta panel-cta section" id="contact">
+      <div className="why-contener">
+        <div className="contact">
+          <div className="contact-info reveal">
+            <Badge>✦ CONTACT US</Badge>
+            <h2>Let’s talk about your <i>hiring</i></h2>
+            <p>Share your requirement and we’ll get back within one
+              working day.</p>
+            <div className="contact-details">
+              <div>
+                <strong>Office</strong>
+                <p>410, 9 Business Bay, Mindspace, Malad (W), Mumbai – 400064, India.</p>
+              </div>
 
-        <p>
-          Share your requirement and we’ll get back within one
-          working day.
-        </p>
+              <div>
+                <strong>Phone</strong>
+                <p><a href="tel:+919867873814">+91 9867 8738 14</a></p>
+              </div>
 
-        <div className="contact-details">
-          <div>
-            <strong>Office</strong>
-            <p>[Office address], Mumbai, Maharashtra</p>
+              <div>
+                <strong>Email</strong>
+                <p><a href="mailto:hr@yourdomain.com">hr@yourdomain.com</a></p>
+              </div>
+
+              <div>
+                <strong>Looking for a job?</strong>
+                <p>Send your CV to <a href="mailto:hr@yourdomain.com">hr@yourdomain.com</a></p>
+              </div>
+            </div>
           </div>
 
-          <div>
-            <strong>Phone</strong>
-            <p>+91 XXXXXX XXXXX</p>
-          </div>
+          <form className="contact-form reveal" id="enquiry" action="#contact">
 
-          <div>
-            <strong>Email</strong>
-            <p>info@yourdomain.com · hello@yourdomain.com</p>
-          </div>
+            <div className="form-row">
+              <label>
+                Full name
+                <input type="text" placeholder="Your name" autoComplete="name" required />
+              </label>
 
-          <div>
-            <strong>Looking for a job?</strong>
-            <p>Send your CV to careers@yourdomain.com</p>
-          </div>
+              <label>
+                Email
+                <input type="email" placeholder="you@company.com" autoComplete="email" required />
+              </label>
+            </div>
+
+            <div className="form-row">
+              <label>
+                Contact number
+                <input type="tel" placeholder="+91" autoComplete="tel" required />
+              </label>
+
+              <label>
+                Hiring position
+                <input type="text" placeholder="e.g. Hiring 3 developers" />
+              </label>
+            </div>
+
+            <label>
+              Message
+              <textarea placeholder="Roles, team size and timeline" rows={5} required />
+            </label>
+
+            <button className="button contact-submit" type="submit">
+              Send Enquiry
+            </button>
+
+          </form>
+
         </div>
       </div>
-
-      {/* Right Contact Form */}
-      <form className="contact-form reveal" id="enquiry" action="#contact">
-
-        <div className="form-row">
-          <label>
-            Full name
-            <input type="text" placeholder="Your name" autoComplete="name" required />
-          </label>
-
-          <label>
-            Email
-            <input type="email" placeholder="you@company.com" autoComplete="email" required />
-          </label>
-        </div>
-
-        <div className="form-row">
-          <label>
-            Contact number
-            <input type="tel" placeholder="+91" autoComplete="tel" required />
-          </label>
-
-          <label>
-            Subject
-            <input type="text" placeholder="e.g. Hiring 3 developers" />
-          </label>
-        </div>
-
-        <label>
-          Message
-          <textarea placeholder="Roles, team size and timeline" rows={5} required />
-        </label>
-
-        <button className="button contact-submit" type="submit">
-          Send Enquiry
-        </button>
-
-      </form>
-
-    </div>
-  </div>
-</section>
-
-
-    <section className="cta panel-cta section"><div className="cta-content reveal"><Badge>JOIN US</Badge><h2>Build your dream team with<br /><i>Goyal Infotech</i></h2><p>Tell us who you need. We’ll take care of the search, screening and<br className="desktop" /> joining.</p><ActionButton href="#contact" variant="white">Get Started</ActionButton></div></section>
+      </section>
 
 
     <footer className="site-footer">
@@ -658,10 +578,10 @@ export default function Home() {
                   <Link href="http://localhost:3000/#about">About us</Link>
                 </li>
                 <li>
-                  <Link href="http://localhost:3000/#process">Our process</Link>
+                  {/* <Link href="http://localhost:3000/#process">Our process</Link> */}
                 </li>
                 <li>
-                  <Link href="http://localhost:3000/#careers">Careers</Link>
+                  {/* <Link href="http://localhost:3000/#careers">Careers</Link> */}
                 </li>
                 <li>
                   <Link href="http://localhost:3000/#contact">Contact</Link>
@@ -687,12 +607,12 @@ export default function Home() {
                 <li>
                   <Link href="http://localhost:3000/#services">Non-IT Recruitment</Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link href="http://localhost:3000/#services">Contract Staffing</Link>
                 </li>
                 <li>
                   <Link href="http://localhost:3000/#services">Pay-as-you-go HR</Link>
-                </li>
+                </li> */}
               </ul>
             </div>
 
@@ -733,11 +653,7 @@ export default function Home() {
           <p className="footer-copyright">
             © 2026 Goyal Infotech. All rights reserved.
           </p>
-          <div className="footer-credits">
-            <Link className="footer-location" href="" target="_blank" rel="noopener noreferrer">Malad</Link>
-            <Link className="footer-location" href="" target="_blank" rel="noopener noreferrer">Mumbai</Link>
-            <Link className="footer-location" href="" target="_blank" rel="noopener noreferrer">India</Link>
-          </div>
+          
         </div>
       </div>
     </footer>
